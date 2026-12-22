@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YangGang02의 자기소개와 GitHub 프로젝트를 소개하는 포트폴리오입니다.">
+  <title>YangGang02 · 포트폴리오</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home"><span aria-hidden="true">Y</span> YangGang02</a>
+      <nav id="site-nav" aria-label="주 메뉴">
+        <a href="#about">소개</a>
+        <a href="#skills">기술</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#contact">문의</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Web Development Portfolio</p>
+        <h1 id="hero-title" aria-label="안녕하세요, 양민기입니다.">안녕하세요,<br><span class="hero-name"><span id="typed-name">양민기</span></span>입니다.</h1>
+        <p class="hero-description">웹의 기본기를 배우며, 사용자의 입력에 반응하는 화면을 만들고 있습니다.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="https://github.com/YangGang02">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-grid"></span>
+        <span class="art-ring ring-outer"></span>
+        <span class="art-ring ring-inner"></span>
+        <span class="art-core"></span>
+        <span class="art-point point-top"></span>
+        <span class="art-point point-bottom"></span>
+        <span class="art-code">&lt;/&gt;</span>
+      </div>
+    </section>
+
+    <section class="shell section about reveal" id="about" aria-labelledby="about-title">
+      <figure class="profile">
+        <img src="./images/profile.png" width="320" height="320" alt="YangGang02의 이니셜 YG를 담은 프로필 이미지">
+      </figure>
+      <div>
+        <h2 id="about-title">나를 소개합니다</h2>
+        <p>안녕하세요. GitHub에서 <strong>YangGang02</strong>로 활동하는 양민기입니다. HTML로 콘텐츠를 구조화하고, CSS로 화면을 구성하고, JavaScript로 사용자와 상호작용하는 방법을 공부하고 있습니다.</p>
+        <p>이 페이지에서는 제가 연습한 웹 기능을 직접 써 보고, GitHub에 올린 프로젝트도 둘러볼 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="shell section reveal" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">사용 기술</h2>
+      <ul class="skill-list">
+        <li><strong>HTML</strong><span>시맨틱 마크업과 접근 가능한 폼</span></li>
+        <li><strong>CSS</strong><span>Flexbox, Grid와 반응형 레이아웃</span></li>
+        <li><strong>JavaScript</strong><span>DOM 이벤트, 상태 관리와 API 요청</span></li>
+      </ul>
+    </section>
+
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="shell section">
+        <div class="section-heading reveal">
+          <div>
+            <h2 id="projects-title">GitHub 프로젝트</h2>
+            <p>GitHub에서 공개 저장소를 불러옵니다.</p>
+          </div>
+          <a class="text-link" href="https://github.com/YangGang02?tab=repositories">저장소 전체 보기 ↗</a>
+        </div>
+        <div id="projects-content" aria-busy="true">
+          <p id="projects-status" role="status">프로젝트를 불러오는 중…</p>
+          <button class="button secondary" id="retry-projects" type="button" hidden>다시 시도</button>
+          <div class="project-filters" id="project-filters" role="group" aria-label="프로젝트 언어" hidden></div>
+          <div class="project-grid" id="project-grid"></div>
+        </div>
+        <noscript><p>프로젝트를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+    </section>
+
+    <section class="shell section contact" id="contact" aria-labelledby="contact-title">
+      <div class="reveal">
+        <h2 id="contact-title">문의하기</h2>
+        <p>프로젝트에 대한 의견이나 질문을 남겨 주세요.</p>
+      </div>
+      <form id="contact-form" method="post" data-form-endpoint="https://formspree.io/f/mjyraqpd" novalidate>
+        <div class="form-field">
+          <label for="name">이름</label>
+          <input id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+          <p id="name-error" class="field-error" aria-live="polite" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+          <p id="email-error" class="field-error" aria-live="polite" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+          <p id="message-error" class="field-error" aria-live="polite" hidden></p>
+        </div>
+        <button class="button primary" type="submit">문의 보내기 <span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <small>© 2026 양민기</small>
+      <a href="https://github.com/YangGang02">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+  <button class="icon-button back-top" id="back-top" type="button" aria-label="맨 위로" hidden>↑</button>
+</body>
+</html>
