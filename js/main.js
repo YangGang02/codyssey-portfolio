@@ -244,27 +244,32 @@ const requiredMessages = {
 const validateField = (field) => {
   const value = field.value.trim();
   if (!value) return requiredMessages[field.name];
+  if (field.name === 'name' && field.value !== value) {
+    return '이름 앞뒤의 공백을 지워 주세요.';
+  }
   if (field.type === 'email' && (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
     return '예시처럼 이메일 주소를 입력해 주세요. name@example.com';
   }
   return '';
 };
 
-const renderFieldError = (field) => {
-  const error = fieldErrors.get(field);
+const updateFieldError = (field) => {
+  const error = validateField(field);
+  fieldErrors.set(field, error);
   const message = document.querySelector(`#${field.id}-error`);
   message.textContent = error;
   message.hidden = !error;
   field.setAttribute('aria-invalid', String(Boolean(error)));
 };
 
+form.addEventListener('focusout', ({ target }) => {
+  if (fields.includes(target)) updateFieldError(target);
+});
+
 form.addEventListener('input', ({ target }) => {
   if (!fields.includes(target)) return;
   renderFormStatus('', '');
-  if (fieldErrors.has(target)) {
-    fieldErrors.set(target, validateField(target));
-    renderFieldError(target);
-  }
+  if (fieldErrors.has(target)) updateFieldError(target);
 });
 
 form.addEventListener('submit', async (event) => {
@@ -272,10 +277,7 @@ form.addEventListener('submit', async (event) => {
   if (submitButton.disabled) return;
 
   renderFormStatus('', '');
-  fields.forEach((field) => {
-    fieldErrors.set(field, validateField(field));
-    renderFieldError(field);
-  });
+  fields.forEach(updateFieldError);
 
   const firstInvalid = fields.find((field) => fieldErrors.get(field));
   if (firstInvalid) {
